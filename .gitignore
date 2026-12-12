@@ -1,0 +1,16 @@
+# Local archives and the compiled preliminary note
+/*.zip
+/griffith.pdf
+
+# Build and editor files
+.lake/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk

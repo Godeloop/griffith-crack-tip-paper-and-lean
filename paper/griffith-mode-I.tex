@@ -1,0 +1,468 @@
+% Self-contained manuscript, compiled with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{184561}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Global minimality of the mode-I crack tip for the planar Griffith energy}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape The mode-I crack tip for the planar Griffith energy}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=*,label=(\roman*),itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{E_*}
+\newcommand{\uI}{u_*}
+\newcommand{\sI}{\sigma_*}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\da}{\dd\alpha}
+\newcommand{\dx}{\dd x}
+\newcommand{\dt}{\dd t}
+\newcommand{\ds}{\dd s}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pij}{\pi_\alpha}
+\newcommand{\vct}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\title{\vspace{-2.5em}\bfseries\LARGE Global minimality of the mode-I crack tip\\[2pt]
+ for the planar Griffith energy}
+\author{\small\scshape Research manuscript \enspace$\cdot$\enspace Draft for verification}
+\date{\small 12 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+\begin{abstract}
+We study the critical opening field on the slit plane in isotropic linear elasticity. We prove a comparison inequality for simultaneous bounded changes of the displacement and the crack. The competitor may remove parts of the slit and introduce disconnected cracks. The energy excess controls a measure of the inclination of the new crack and a quadratic residual of elastic equilibrium. Equality determines the displacement almost everywhere and the reduced crack exactly. The proof integrates the longitudinal strain along parallel lines. A Fourier decomposition of its quadratic energy and a representation of the opening stress yield the same family of scalar comparisons. We derive the required one-dimensional inequality from the scalar crack-tip theorem and give a second proof by monotone rearrangement.
+\end{abstract}
+
+\smallskip
+\noindent\textit{Keywords.} Brittle fracture, Griffith energy, mode I, global minimizers, Radon transform, fractional Sobolev seminorm.
+
+\section{Introduction}
+
+At the critical stress intensity, advancing a straight crack by an infinitesimal distance releases just enough elastic energy to pay for the new surface. The static variational question allows more freedom. One may shorten the old slit, replace its tip by a network, or create fractures away from the tip, and one may relax the displacement throughout the region of comparison. Can any such change reduce the total energy of the critical opening field?
+
+The distinction arises in the study of blow-ups of Griffith minimizers. Labourie, Lemenant and Nahon \cite[Definitions~2--4, Theorem~5]{LLN} classify planar global minimizers with a nonempty connected crack. Their half-line alternative singles out the critical opening field. Their theorem starts with a minimizing pair and leaves open the converse for this alternative \cite[pp.~3, 17]{LLN}. We address the converse directly. The comparison below imposes no connectedness hypothesis on the replacement crack.
+
+For scalar displacements the corresponding crack tip minimizes the Mumford--Shah energy by the theorem of Bonnet and David \cite{BD}. See also Deangelis, De Lellis and Focardi \cite{DDF} for another proof. In elasticity the energy sees only the symmetric part of the displacement gradient. In particular, a scalar comparison for each Cartesian component would charge infinitesimal rotations. The useful scalar quantity here is the integral of the longitudinal strain along a line. On lines missing the replacement crack, the old displacement jump determines this integral exactly. The remaining lines are charged through the length of an orthogonal projection.
+
+\subsection{Energy and competitors}
+
+Let $\mu>0$ and $\lambda+\mu>0$. For a symmetric $2\times2$ matrix $S$ set
+\[
+ \A S=2\mu S+\lambda(\tr S)I_2,\qquad
+ W(S)=\A S:S,\qquad e(u)=\tfrac12(\nabla u+\nabla u^\T).
+\]
+For a bounded open set $B\subset\R^2$ use the convention of \cite{LLN},
+\begin{equation}\label{eq:G}
+ \G(u,K;B)=\int_{B\setminus K} W(e(u))\dx+\HH(K\cap B).
+\end{equation}
+An admissible pair has $K\subset\R^2$ closed, $u\in H^1_{\loc}(\R^2\setminus K;\R^2)$ and finite energy on every bounded ball. The crack is \emph{reduced} if it is the support of its length measure. We compare pairs that agree off a compact subset of $B$, with equality of displacements understood almost everywhere. There is no irreversibility or contact constraint.
+
+Write $K_0=(-\infty,0]\times\{0\}$ and use $x=r(\cos\theta,\sin\theta)$, $-\pi<\theta<\pi$. Define
+\begin{equation}\label{eq:constants}
+ \E=\frac{4\mu(\lambda+\mu)}{\lambda+2\mu},\qquad
+ \kappa=\frac{\lambda+3\mu}{\lambda+\mu},\qquad
+ J=\frac{4}{\sqrt{\pi\E}},\qquad C=\frac{\sqrt{\E}}{2\sqrt\pi}.
+\end{equation}
+The reference displacement and its upper minus lower trace are
+\begin{equation}\label{eq:tip}
+ \uI(x)=\frac{\sqrt{\E}}{4\mu\sqrt\pi}\sqrt r\,(\kappa-\cos\theta)
+ \vct{\cos(\theta/2)\\ \sin(\theta/2)},\qquad
+ [\uI](-s,0)=J\sqrt s\,e_2\quad(s>0).
+\end{equation}
+Half-angle identities give the positive branch of \cite[(1.8)]{LLN}. The strain is $O(r^{-1/2})$, so the pair is admissible.
+
+\begin{theorem}[Global comparison and rigidity]\label{thm:main}
+Let $(v,L)$ be an admissible pair agreeing with $(\uI,K_0)$ off a compact subset of $B$. Then
+\begin{equation}\label{eq:main}
+ \G(v,L;B)\ \geq\ \G(\uI,K_0;B).
+\end{equation}
+Equality holds precisely when $v=\uI$ almost everywhere, $K_0\subseteq L$ and $\HH(L\setminus K_0)=0$. In particular, equality for a reduced competitor implies $L=K_0$.
+\end{theorem}
+
+The same conclusion holds if agreement is required only on the complement of the open set $B$. Apply the theorem on a larger ball and cancel the common contributions outside $B$, including the boundary. The strains coincide almost everywhere there by locality of weak derivatives. Since $\R^2\setminus K_0$ is connected, the separation requirement in \cite[Definition~2]{LLN} is vacuous. Thus \eqref{eq:main} gives global minimality in the sense of \cite[Definition~4]{LLN}. An overall change of sign or addition of an infinitesimal rigid motion preserves the comparison when applied to both pairs.
+
+\subsection{A quantitative estimate}
+
+Take $R$ with $\overline B\subset B_R(0)$ and put $E=L\cap\overline B_R(0)$. Write $E=E_{\rm r}\cup E_{\rm u}$ for a disjoint decomposition into a countably rectifiable part and a purely unrectifiable part. Denote by $\tau$ either unit tangent to $E_{\rm r}$ where it exists. Throughout the paper set
+\[
+ I=(-\pi/2,\pi/2),\quad p=(\cos\alpha,\sin\alpha),\quad
+ q=(-\sin\alpha,\cos\alpha),\quad c=\cos\alpha,\quad \pij x=p\cdot x .
+\]
+For a unit vector $\tau$ define
+\begin{equation}\label{eq:m}
+ m(\tau)=\frac2\pi\int_I c\,|p\cdot\tau|\da,\qquad
+ 1-m(\tau)=\frac1\pi\int_I(c-|p\cdot\tau|)^2\da .
+\end{equation}
+The second identity follows by integrating the two squared terms. In particular $m\leq1$, and equality holds only for a horizontal tangent, as is seen by continuity at $\alpha=0$.
+
+Set $D=e(v)-e(\uI)$ off the two cracks and extend it by zero on them. This is a compactly supported $L^2$ field. We take Fourier transforms with phase $e^{-i x\cdot\xi}$ and no prefactor. For $\xi\ne0$ let $n=\xi/|\xi|$ and $n^\perp=(-n_2,n_1)$. Define the residual
+\begin{equation}\label{eq:D}
+ \D(D)=\frac1{(2\pi)^2}\int_{\R^2}
+ \left(\frac{|n^\T\A\widehat D(\xi)n|^2}{\lambda+2\mu}
+ +\frac{|(n^\perp)^\T\A\widehat D(\xi)n|^2}{\mu}\right)\dd\xi .
+\end{equation}
+Here $\A$ acts by complex linear extension. By Fourier transformation, $\D(D)=0$ exactly when $\Div(\A D)=0$ distributionally on the whole plane.
+
+\begin{theorem}[Energy excess]\label{thm:quant}
+Under the hypotheses of Theorem~\ref{thm:main},
+\begin{equation}\label{eq:quant}
+ \G(v,L;B)-\G(\uI,K_0;B)
+ \ \geq\ \D(D)+\HH(E_{\rm u})
+       +\int_{E_{\rm r}}\bigl(1-m(\tau)\bigr)\dd\HH .
+\end{equation}
+\end{theorem}
+
+The right-hand side is independent of the choice of the enclosing radius. Enlarging $R$ adds only a horizontal piece of the original crack. Section~\ref{sec:scalar} gives the scalar comparison. Sections~\ref{sec:quad} and~\ref{sec:stress} identify its quadratic and linear terms in elasticity. Section~\ref{sec:end} proves both theorems and discusses finite crack extensions. Appendix~\ref{app:scalar} gives an independent proof of the scalar comparison.
+
+\section{A scalar comparison with signed length change}\label{sec:scalar}
+
+Let $g(t)=\sqrt{(-t)_+}$ and let $k(t)=1/\sqrt{t}$ for $t>0$, with $k=0$ elsewhere. For real $f\in H^{1/2}(\R)$ write
+\begin{equation}\label{eq:Q}
+ \Q(f)=\frac1{2\pi}\int_\R|\rho|\,|\widehat f(\rho)|^2\dd\rho
+ =\frac1{2\pi}\iint_{\R^2}\frac{|f(t)-f(s)|^2}{(t-s)^2}\dt\ds .
+\end{equation}
+The equality follows from Plancherel and $\int_\R(1-\cos y)y^{-2}\dd y=\pi$. For a closed $P\subset\R$ coinciding with $(-\infty,0]$ outside a bounded interval, put
+\[
+ \delta(P)=|P\cap[-M,M]|-M
+\]
+for any sufficiently large $M$. Here $|\cdot|$ denotes Lebesgue length. Deleting a subinterval of the old half-line gives a negative contribution to $\delta(P)$.
+
+\begin{lemma}\label{lem:scalar}
+Suppose $h\in H^{1/2}(\R)$ is compactly supported and $g+h=0$ almost everywhere in $\R\setminus P$. Then
+\begin{equation}\label{eq:one}
+ \F(h):=\Q(h)-\int_\R k(t)h(t)\dt\ \geq\ -\frac\pi4\,\delta(P).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The linear term is finite since $h\in L^4$ and $k\in L^{4/3}_{\loc}$. Use the scalar crack-tip theorem of Bonnet and David \cite[p.~3, (1.13)--(1.15)]{BD}, with bulk density $|\nabla U|^2$ and unit line cost. In coordinates $(t,y)$ put
+\[
+ b=\sqrt{2/\pi},\qquad U(t,y)=b\,\operatorname{Im}\sqrt{t+iy},\qquad
+ V(t,y)=b\,\operatorname{sgn}(y)(P_{|y|}*h)(t),
+\]
+where the square root is cut along the negative real axis and $P_y$ is the Poisson kernel with multiplier $e^{-y|\rho|}$ for $y>0$. Take a smooth cutoff $\eta_N$ equal to one on $B_N$, supported in $B_{2N}$, with $|\nabla\eta_N|\leq C_0/N$. For large $N$ the two traces of $U+\eta_NV$ are $\pm b(g+h)$. They agree off $P$, so the two halves glue locally in $H^1$ there. With crack $P\times\{0\}$ this gives an admissible compact change of the scalar pair. The complement of the reference ray is connected, so the scalar separation condition is automatic.
+
+In each half-plane the Dirichlet integral of $V$ is
+\[
+ \frac{b^2}{2\pi}\int_\R |\widehat h(\rho)|^2
+         \int_0^\infty 2\rho^2 e^{-2y|\rho|}\dd y\dd\rho=b^2\Q(h).
+\]
+Compact support and integrability of $h$ give $V=O(|(t,y)|^{-1})$ at infinity by the Poisson formula. Hence $\nabla(\eta_NV)\to\nabla V$ in $L^2$ on the two half-planes. We evaluate the cross term \emph{before} passing to the limit. The outward normal derivatives of $U$ in the upper and lower half-planes are $-bk/2$ and $bk/2$, respectively. Harmonicity gives
+\[
+ 2\int_{\{y\ne0\}}\nabla U\cdot\nabla(\eta_NV)\dt\dd y
+       =-2b^2\int_\R kh\dt .
+\]
+For smooth tests the boundary integral around a deleted half-disc of radius $\eps$ is $O(\sqrt\eps)$. Approximation in $H^1$ on each side, the trace theorem and the $L^4$ estimate above justify the identity for our test. The length change is exactly $\delta(P)$. Passing to the limit in the scalar comparison gives $2b^2\F(h)+\delta(P)\geq0$, as claimed.
+\end{proof}
+
+\section{Longitudinal strain and the quadratic energy}\label{sec:quad}
+
+For each $\alpha\in I$ define
+\begin{align}
+ F_\alpha(t)&=\int_\R q^\T D(tp+sq)q\ds,\label{eq:F}\\
+ P_\alpha&=\pij L=(-\infty,-Rc]\cup\pij E,\qquad a_\alpha=J\sqrt c .
+ \label{eq:P}
+\end{align}
+The projection of the bounded piece $E$ is compact. The rest of $L$ is the old ray outside the ball, and the point $(-R,0)$ belongs to $E$. Thus $P_\alpha$ is closed. By Cauchy--Schwarz on chords of $B_R$, each $F_\alpha$ is supported in $[-R,R]$ and satisfies $\|F_\alpha\|_2^2\leq 2R\|D\|_2^2$. A Borel representative of $D$ in \eqref{eq:F}, with exceptional divergent integrals set to zero, gives a jointly measurable family.
+
+\begin{lemma}[Lines missing the competitor]\label{lem:lines}
+For every $\alpha\in I$,
+\begin{equation}\label{eq:lines}
+ F_\alpha(t)=a_\alpha g(t)\qquad\text{for almost every }t\notin P_\alpha .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a line disjoint from $L$, the function $s\mapsto v(tp+sq)\cdot q$ is locally absolutely continuous for almost every such $t$, with derivative $q^\T e(v)q$. To see this, cover the complement of $L$ by countably many relatively compact rectangles with sides parallel to $p$ and $q$. Apply Sobolev slicing in each and patch on finite covers of compact line segments. Outside the ball the continuous representatives on the two ends agree with the reference field.
+
+Fix such a line with $t\ne0$. If $t>0$ the two longitudinal components are continuous on it, and the integral of the derivative difference vanishes. For $t<0$ the line crosses $K_0$ from below at $(t/c,0)$. Integrate the reference derivative on the two sides of that point and subtract from the endpoint difference for $v$. The result is
+\[
+ q\cdot[\uI](t/c,0)=cJ\sqrt{-t/c}=a_\alpha g(t).
+\]
+No sum of displacement jumps on lines meeting $L$ is required.
+\end{proof}
+
+\begin{proposition}[Quadratic identity]\label{prop:quad}
+For almost every $\alpha\in I$, $F_\alpha\in H^{1/2}(\R)$, and
+\begin{equation}\label{eq:quad}
+ \int_{\R^2}W(D)\dx
+   =\D(D)+\frac{\E}{2\pi}\int_I\Q(F_\alpha)\da .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For complex symmetric matrices write $W(S)=2\mu|S|^2+\lambda|\tr S|^2$, using the Hermitian norm. Completing the square in the $(p,q)$ frame yields
+\begin{equation}\label{eq:sq}
+ W(S)=\E |S_{qq}|^2+4\mu|S_{pq}|^2
+     +\frac{|(\lambda+2\mu)S_{pp}+\lambda S_{qq}|^2}{\lambda+2\mu}.
+\end{equation}
+Here $S_{pq}=p^\T S q$, with corresponding conventions for the diagonal entries. Since $D\in L^1$, Fubini gives the slice identity
+\[
+ \widehat F_\alpha(\rho)=q^\T\widehat D(\rho p)q .
+\]
+The map $(\alpha,\rho)\mapsto\rho p$ on $I\times\R$ covers the frequency plane once up to null sets, with Jacobian $|\rho|$. Plancherel gives
+\[
+ \int_{\R^2} W(D)\dx
+ =\frac1{(2\pi)^2}\int_I\int_\R W(\widehat D(\rho p))\,|\rho|\dd\rho\da .
+\]
+The first term of \eqref{eq:sq} now gives the second term of \eqref{eq:quad} by \eqref{eq:Q}. The other two terms give \eqref{eq:D} since $(\A S)_{pq}=2\mu S_{pq}$. Finiteness and the $L^2$ bound on $F_\alpha$ give the asserted regularity.
+\end{proof}
+
+\section{The opening stress and the linear term}\label{sec:stress}
+
+The stress $\sI=\A e(\uI)$ decays too slowly for a direct line integral at infinity. Instead we represent its Airy potential by functions of the single variable $p\cdot x$. The coefficient in this representation will coincide, after differentiation and normalization, with the jump coefficient in Lemma~\ref{lem:lines}.
+
+\begin{lemma}[Angular integral]\label{lem:airy}
+For $x=r(\cos\theta,\sin\theta)$, $-\pi\leq\theta\leq\pi$,
+\begin{equation}\label{eq:ridge}
+ \int_I \sqrt c\,(p\cdot x)_+^{3/2}\da
+      =\frac\pi2 r^{3/2}\cos^3(\theta/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $z=\alpha-\theta/2$ and $d=\cos(\theta/2)$. Both cosines in the integrand are positive precisely on $|z|<(\pi-|\theta|)/2$. On this interval
+\[
+ \cos\alpha\cos(\theta-\alpha)=d^2-\sin^2 z,\qquad
+ \cos(\theta-\alpha)=d\cos z+\sin(\theta/2)\sin z .
+\]
+The odd term integrates to zero. With $y=\sin z$ the integral becomes
+$r^{3/2}d\int_{-d}^d\sqrt{d^2-y^2}\dd y$, proving the formula.
+\end{proof}
+
+\begin{proposition}[Stress representation]\label{prop:stress}
+The stress admits the following representation almost everywhere, with the corresponding identity for the energy pairing.
+\begin{align}
+ \sI(x)&=\frac{\E}{4\pi}\int_I a_\alpha\, k(p\cdot x)\,q\otimes q\da ,
+ \label{eq:stress}\\
+ 2\int_{\R^2}\sI:D\dx
+     &=\frac{\E}{2\pi}\int_I a_\alpha\int_\R k(t) F_\alpha(t)\dt\da .
+ \label{eq:cross}
+\end{align}
+\end{proposition}
+\begin{proof}
+Set $\Phi=(4C/3)r^{3/2}\cos^3(\theta/2)$. To identify the stress, write $c_j=\cos(j\theta/2)$ and $s_j=\sin(j\theta/2)$. Applying $\partial_1=\cos\theta\,\partial_r-r^{-1}\sin\theta\,\partial_\theta$ and $\partial_2=\sin\theta\,\partial_r+r^{-1}\cos\theta\,\partial_\theta$ to \eqref{eq:tip} and to $\Phi$ gives
+\begin{equation}\label{eq:explicit}
+ \A e(\uI)=\frac C{4\sqrt r}
+ \vct{c_5+3c_1 & s_5-s_1\\ s_5-s_1 & -c_5+5c_1}
+ =\vct{\partial_{22}\Phi&-\partial_{12}\Phi\\
+           -\partial_{12}\Phi&\partial_{11}\Phi}
+ =\cof\nabla^2\Phi .
+\end{equation}
+The value and gradient of $\Phi$ vanish continuously on the slit. Near the tip the gradient is $O(\sqrt r)$ and the Hessian is $O(r^{-1/2})$. Integration by parts off the slit and a shrinking disc gives the same Hessian distributionally, with no singular contribution.
+
+By Lemma~\ref{lem:airy}, $\Phi$ is $8C/(3\pi)$ times the integral in \eqref{eq:ridge}. The distributional second derivative of $t_+^{3/2}$ is $3k/4$. For each ball the integral of $k(p\cdot x)$ over that ball is bounded uniformly in $\alpha$ by slicing. Thus we may differentiate under the angular integral in distributions. The planar cofactor map is linear and sends $p\otimes p$ to $q\otimes q$. This gives \eqref{eq:stress} since $C=\E J/8$.
+
+Finally the trace of the matrix integral in \eqref{eq:stress} is a nonnegative scalar integral. After including the prefactor, the absolute pairing is bounded by $\int_{\R^2}|D|\tr\sI\dx<\infty$, using local square integrability of the stress and compact support of $D$. Fubini and \eqref{eq:F} give \eqref{eq:cross}.
+\end{proof}
+
+\section{Global comparison and the equality case}\label{sec:end}
+
+\subsection{The signed cost of a projected crack}
+
+For almost every $\alpha$, apply Lemma~\ref{lem:scalar} with $P=P_\alpha$ and $h=-F_\alpha/a_\alpha$. Lemma~\ref{lem:lines} gives the support condition, and Proposition~\ref{prop:quad} gives the required regularity. Multiplying by $a_\alpha^2$ yields
+\begin{equation}\label{eq:dir}
+ \Q(F_\alpha)+a_\alpha\int_\R k F_\alpha\dt
+   \ \geq\ -\frac\pi4 J^2 c\,\delta(P_\alpha).
+\end{equation}
+No uniform bound on $h$ as $c\downarrow0$ is needed. After multiplication both terms on the left are integrable in angle by \eqref{eq:quad} and the absolute estimate in Proposition~\ref{prop:stress}.
+
+Only the part of the compact projection that lies ahead of the exterior ray contributes to its added length. In particular,
+\begin{equation}\label{eq:delta}
+ \delta(P_\alpha)=|\pij E\setminus(-\infty,-Rc]|-Rc
+       \ \leq\ |\pij E|-Rc .
+\end{equation}
+This formula also covers a shortened slit. For example, replacing its endpoint by $(-s,0)$, $0<s<R$, gives $\delta=-sc$. Overlap with the exterior ray makes the lower bound in \eqref{eq:dir} stronger. The projected length is measurable since projection of a fixed compact set varies continuously in the Hausdorff metric and length on compact subsets of a bounded interval is upper semicontinuous. Alternatively, the incidence set of $(\alpha,t)$ with $t\in\pij E$ is relatively closed in $I\times\R$, which also gives measurability in \eqref{eq:delta}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quant}]
+Denote the change in elastic energy by $\Delta_{\rm el}$. Using only the compactly supported difference, expand the square and use Propositions~\ref{prop:quad} and~\ref{prop:stress} to get
+\begin{align}
+ \Delta_{\rm el}
+ &=\int_{\R^2}\bigl(W(D)+2\sI:D\bigr)\dx \notag\\
+ &=\D(D)+\frac{\E}{2\pi}\int_I
+       \left(\Q(F_\alpha)+a_\alpha\int_\R k F_\alpha\dt\right)\da\notag\\
+ &\geq\D(D)-\frac2\pi\int_I c\,\delta(P_\alpha)\da\notag\\
+ &\geq\D(D)+R-\frac2\pi\int_I c\,|\pij E|\da .
+ \label{eq:bulk}
+\end{align}
+Here we used \eqref{eq:dir}, $\E J^2/8=2/\pi$, \eqref{eq:delta} and $\int_I c^2\da=\pi/2$.
+
+The Besicovitch--Federer projection theorem gives $|\pij E_{\rm u}|=0$ for almost every $\alpha$. The area formula on $E_{\rm r}$ counts projection multiplicities and hence gives
+\begin{equation}\label{eq:area}
+ |\pij E|\leq\int_{E_{\rm r}}|p\cdot\tau|\dd\HH
+ \qquad\text{for almost every }\alpha .
+\end{equation}
+See \cite[Theorems~8.3 and~10.8]{Lang} and \cite[3.3.13]{Fed}. Integrating \eqref{eq:area} with weight $2c/\pi$ and using Tonelli gives the upper bound $\int_{E_{\rm r}}m(\tau)\dd\HH$ for the last integral with its prefactor in \eqref{eq:bulk}. Adding the surface increment $\HH(E)-R$ proves \eqref{eq:quant}.
+\end{proof}
+
+\subsection{Rigidity for prescribed exterior data}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The inequality follows from Theorem~\ref{thm:quant} and \eqref{eq:m}. Suppose equality holds. Then $\HH(E_{\rm u})=0$ and $\tau$ is horizontal almost everywhere on $E_{\rm r}$. The projection on the vertical axis of $L\cup K_0$ is a null set. Indeed, for the rectifiable part use the area formula in this particular direction, and for the length-null part use Lipschitz continuity. Outside the ball there is only the old horizontal ray. The projection is closed since it is the union of the projection of $E$ with $\{0\}$.
+
+We also have $\D(D)=0$, so $\Div(\A D)=0$ on the plane. Let $H$ be any component interval of the complement of the vertical projection. In the strip $\R\times H$, the field $w=v-\uI$ is locally $H^1$, $D=e(w)$ and
+\[
+ \mu\Delta w+(\lambda+\mu)\nabla\Div w=0 .
+\]
+Taking the divergence gives $(\lambda+2\mu)\Delta\Div w=0$, and applying the Laplacian to the system gives $\Delta^2 w=0$. Biharmonic functions are real analytic. Since $w$ vanishes on a nonempty open subset outside the ball, it vanishes throughout the strip. These countably many strips cover almost every point of the plane.
+
+If a point $(-s,0)$ with $s>0$ were missing from $L$, the field $v$ would be $H^1$ on a disc about that point. Its two traces on the diameter would agree, contradicting \eqref{eq:tip}. Closedness then gives $K_0\subseteq L$. The bulk energies agree, so equality of the total energies gives $\HH(L\setminus K_0)=0$. A reduced $L$ must therefore be $K_0$. The converse follows directly from \eqref{eq:G}.
+\end{proof}
+
+\subsection{Finite extensions and the engineering normalization}
+
+\begin{corollary}\label{cor:kink}
+Suppose $L$ is obtained by adding a straight segment of length $\ell$ starting at the tip, with no overlap of positive length with the original ray. Let $\beta\in[0,\pi/2]$ be the smaller angle between its supporting line and the horizontal axis. Let $B$ contain the segment and suppose $(v,L)$ is admissible and agrees with $(\uI,K_0)$ outside $B$. The elastic energy change in $B$ satisfies
+\begin{equation}\label{eq:kink}
+ -\Delta_{\rm el}\ \leq\ \ell\,\frac2\pi
+       \left(\sin\beta+(\pi/2-\beta)\cos\beta\right).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By reflection and a choice of tangent sign we may take $\tau=(\cos\beta,\sin\beta)$. Splitting the integral of $\cos\alpha\,|\cos(\alpha-\beta)|$ at $\beta-\pi/2$ gives the displayed coefficient $m(\tau)$. Only the new segment contributes to the tangent term in \eqref{eq:quant}, and the surface increment is $\ell$.
+\end{proof}
+
+The bound holds at finite length. It gives coefficients $1$ for straight advance and $2/\pi$ for a perpendicular segment. It makes no claim of sharpness for kinked extensions. For infinitesimal increments and the corresponding energy release problem see Babadjian, Chambolle and Lemenant \cite{BCL}.
+
+If the energy density is $W/2$ and the surface cost is $G_c>0$, multiply all displacements by $\sqrt{2G_c}$. Both sides of the energy comparison then scale by $G_c$. From \eqref{eq:explicit} the intensity $K_I=\lim_{r\downarrow0}\sqrt{2\pi r}\,(\sI)_{22}(r,0)$ has $K_I^2=\E/2$ in our convention. The rescaled field satisfies $K_I^2=\E G_c$.
+
+\appendix
+\section{A direct proof of the scalar comparison}\label{app:scalar}
+
+This proof of Lemma~\ref{lem:scalar} uses only one-dimensional arguments. Denote the polarization of the double integral in \eqref{eq:Q} by $\Q(f,h)$, and use a subscript $I_0$ to restrict both integration variables to an interval $I_0$. The background $g$ has infinite energy. We will take differences on finite intervals before passing to the whole line.
+
+\subsection{The cost of translating the endpoint}
+
+Let $g_T(t)=g(t-T)$ and $k_T(t)=k(t-T)$. For compactly supported $f\in H^{1/2}(\R)$,
+\begin{equation}\label{eq:polar}
+ 2\Q(g_T,f)=-\int_\R k_T f\dt .
+\end{equation}
+The bilinear integral is absolutely convergent. Indeed, $g_T$ is locally in $H^{1/2}$. For points at distances $a,b>0$ to the left of $T$ its squared difference quotient is $(\sqrt a+\sqrt b)^{-2}$, and across $T$ it is $a/(a+b)^2$ with the left distance denoted by $a$. Both are integrable on bounded squares. Cauchy--Schwarz applies locally, and the tails converge by compact support of $f$ and the square-root growth of $g_T$.
+
+It suffices to prove \eqref{eq:polar} at $T=0$. For smooth compactly supported tests the distribution $f\mapsto\Q(g,f)$ is given away from zero by symmetrization and integration by parts,
+\[
+ \frac1\pi\operatorname{pv}\!\int_\R\frac{g(t)-g(s)}{(t-s)^2}\ds
+   =-\frac1{2\pi}\operatorname{pv}\!\int_0^\infty
+              \frac{\dd z}{\sqrt z\,(t+z)}
+   =-\tfrac12 k(t).
+\]
+For the last equality put $z=y^2$. When $t<0$ the logarithmic primitive gives zero in the principal value sense. Scaling in the bilinear integral gives homogeneity of degree $-1/2$ for this distribution. Its difference from $-k/2$ is supported at the origin and has the same degree. A distribution supported at one point is a finite sum of derivatives of the point mass, of degrees $-1,-2,\ldots$, so the difference vanishes. Smooth approximation with common compact support proves \eqref{eq:polar}.
+
+The difference $d_T=g_T-g$ has finite homogeneous energy and can be approximated in that energy by cutoff. Indeed, at infinity
+$|d_T(t)|\lesssim_T |t|^{-1/2}$ and $|d_T'(t)|\lesssim_T |t|^{-3/2}$.
+Choose $0\leq\chi\leq1$ smooth, equal to one on $[-1,1]$ and zero outside $[-2,2]$. For $\chi_N(t)=\chi(t/N)$ and $N>2|T|+1$ the tail $r_N=(1-\chi_N)d_T$ satisfies
+\[
+ |r_N(t)|\lesssim_T (N+|t|)^{-1/2},\qquad
+ |r_N'(t)|\lesssim_T (N+|t|)^{-3/2}.
+\]
+On $|s-t|\leq(N+|t|)/2$, the derivative bound yields $O_T((N+|t|)^{-2})$ after integrating the squared quotient in $s$. On the complementary region use $2|r_N(t)|^2+2|r_N(s)|^2$ for the numerator. Here $N+|t|\leq2|s-t|$ and $N+|s|\leq3|s-t|$, so integrating the two terms separately gives $\Q(r_N)=O_T(N^{-1})$ in total. This also proves finiteness of $\Q(d_T)$ since $\chi_Nd_T\in H^{1/2}$. In general $d_T$ itself is not in $L^2$.
+
+Subtract \eqref{eq:polar} at $0$ from the identity at $T$, take $f=\chi_Nd_T$ and pass to the limit. The product on the right is supported between the two endpoints. Thus
+\begin{align*}
+ \Q(d_T)&=\tfrac12\int_\R(k-k_T)d_T\dt
+   =\tfrac12\int_0^{|T|}\sqrt{\frac{|T|-s}{s}}\ds
+   =\frac\pi4 |T|,\\
+ \int_\R k d_T\dt&=\frac\pi2\max(T,0).
+\end{align*}
+Polarizing again for compactly supported $h\in H^{1/2}$ gives
+\begin{equation}\label{eq:trans}
+ \F(h)=-\frac\pi4 T+\Q(h-d_T)-\int_\R k_T(h-d_T)\dt .
+\end{equation}
+If $g+h=0$ on $(T,\infty)$ almost everywhere, then $h-d_T=g+h-g_T$ vanishes there and the last integral is zero. This proves the half-line comparison. It also checks sharpness for both signs of $T$. For $P=(-\infty,T]$ and $N>|T|$, the functions $h_N=\chi_Nd_T$ are admissible, and \eqref{eq:trans} gives $\F(h_N)\to-\pi T/4$.
+
+\subsection{Monotone rearrangement on an interval}
+
+For a bounded nonnegative function $w$ on a finite interval $I_0$, write $w^\downarrow$ for its nonincreasing equimeasurable rearrangement. We claim that
+\begin{equation}\label{eq:sort}
+ \Q_{I_0}(w^\downarrow)\leq\Q_{I_0}(w).
+\end{equation}
+First replace the singular kernel by a bounded, nonnegative, nonincreasing function $K(|x-y|)$. For disjoint measurable $A,B\subset I_0$ of lengths $a,b$, the interaction $\int_A\int_B K(|x-y|)\dd y\dx$ is minimized by placing intervals of lengths $a,b$ at opposite ends of $I_0$.
+
+To prove this fact, let $l=|I_0|-a-b$ and suppose $a,b>0$. Let $X$ be the generalized inverse of $x\mapsto |(A\cup B)\cap(-\infty,x]|$ on $(0,a+b)$. It pushes Lebesgue measure forward to its restriction to $A\cup B$. For $0<u<v<a+b$ the length occupied between $X(u)$ and $X(v)$ is $v-u$, so
+\[
+ v-u\leq X(v)-X(u)\leq v-u+l .
+\]
+The inverse images of $A,B$ partition $(0,a+b)$ up to null sets, and their interaction for $K_l(z)=K(z+l)$ is a lower bound for the original interaction.
+
+For this partition, the integral of $K_l$ on the whole square is fixed. It equals the sum of the two self-interactions plus twice the mutual interaction. Each self-interaction is maximized by an interval of the prescribed length. Indeed, the same inverse construction for just one set gives $X(v)-X(u)\geq v-u$, so compressing to an interval can only increase the self-interaction. The partition into adjacent intervals achieves both maxima simultaneously. Inserting the gap of length $l$ between these intervals converts their $K_l$ interaction into the original $K$ interaction at opposite ends of $I_0$. This proves the assertion.
+
+For $u,v\geq0$,
+\[
+ |u-v|^2=2\int_{0<s<t<\infty}
+ \bigl(\ind_{\{u>t\}}\ind_{\{v<s\}}+\ind_{\{v>t\}}\ind_{\{u<s\}}\bigr)\ds\dt .
+\]
+For each layer take $A=\{w>t\}$ and $B=\{w<s\}$. The decreasing rearrangement places all these high and low sets at opposite ends simultaneously. Tonelli gives the inequality for bounded kernels, and monotone convergence with $K(z)=\min(n,z^{-2})$ gives \eqref{eq:sort}.
+
+\subsection{Returning to the whole line}
+
+Suppose first that $h$ is bounded and supported in $[-R_0,R_0]$, with $R_0$ also enclosing the change of $P$. Put $w=|g+h|$. Choose $A>R_0$ with $\sqrt A>\sqrt{R_0}+\|h\|_\infty$. For any $N>A$, rearrange $w$ on $[-N,N]$. Its largest values already occupy $[-N,-A]$ in decreasing order, and it vanishes on $[A,N]$. Hence only $[-A,A]$ has to be rearranged, independently of $N$. Extend the result by $g$ and denote it by $g+\widetilde h$.
+
+The function $\widetilde h$ is supported in $[-A,A]$ and belongs to $H^{1/2}(\R)$ by \eqref{eq:sort} on a larger interval and the positive distance of its support from that interval's endpoints. The nonzero set of $w$ in $[-N,N]$ has length at most $N+\delta(P)$. Thus $g+\widetilde h$ vanishes almost everywhere to the right of $\delta(P)$. Taking absolute values can only decrease squared differences, so
+\[
+ \Q_{[-N,N]}(g+\widetilde h)-\Q_{[-N,N]}(g)
+   \leq\Q_{[-N,N]}(g+h)-\Q_{[-N,N]}(g).
+\]
+Expand both sides and let $N\to\infty$. Absolute convergence in \eqref{eq:polar} and the half-line case of \eqref{eq:trans} give
+$\F(h)\geq\F(\widetilde h)\geq-\pi\delta(P)/4$.
+
+For general $h$ truncate at heights $\pm m$. If $m>\sqrt{R_0}$ the condition $h=-g$ off $P$ is preserved. Truncation is $1$-Lipschitz, so dominated convergence applies to the squared difference quotients. The linear term converges by local $L^4$ convergence. This completes the second proof of Lemma~\ref{lem:scalar}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\small
+\bibitem{BCL}
+J.-F. Babadjian, A. Chambolle and A. Lemenant,
+\href{https://doi.org/10.5802/jep.19}{Energy release rate for non-smooth cracks in planar elasticity},
+\emph{J. \'Ec. polytech. Math.} \textbf{2} (2015), 117--152.
+
+\bibitem{BD}
+A. Bonnet and G. David,
+\href{https://www.numdam.org/item/AST_2001__274__R1_0.pdf}{\emph{Cracktip is a global Mumford--Shah minimizer}},
+Ast\'erisque \textbf{274}, Soci\'et\'e Math\'ematique de France, Paris, 2001.
+
+\bibitem{DDF}
+F. Deangelis, C. De Lellis and M. Focardi,
+A remark on the global minimality of the cracktip,
+preprint, \href{https://arxiv.org/abs/2610.33900v1}{arXiv:2610.33900v1} (2026).
+
+\bibitem{Fed}
+H. Federer, \emph{Geometric Measure Theory},
+Grundlehren der mathematischen Wissenschaften \textbf{153}, Springer, New York, 1969.
+
+\bibitem{LLN}
+C. Labourie, A. Lemenant and M. Nahon,
+Regularity of planar Griffith minimizers with connected cracks through a monotonicity formula,
+preprint, \href{https://arxiv.org/abs/2611.09562v1}{arXiv:2611.09562v1} (2026).
+
+\bibitem{Lang}
+U. Lang, \href{https://people.math.ethz.ch/~lang/rect_notes.pdf}{\emph{Notes on Rectifiability}},
+lecture notes, ETH Z\"urich, 2023.
+\end{thebibliography}
+\end{document}

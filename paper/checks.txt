@@ -1,0 +1,11 @@
+Exact checks: 21 polynomial or rational identities passed.
+Stress integral: maximum absolute error in sigma/C = 3.50325e-46
+Half-order energy, +/- shifts: maximum error = 2.70459e-18
+Discrete interaction check: 27488 disjoint pairs, no failure.
+             retract: projected=-1.0000000, orientation bound=-1.0000000, length change=-1.0000000
+              extend: projected= 2.0000000, orientation bound= 2.0000000, length change= 2.0000000
+                 gap: projected= 1.0000000, orientation bound= 1.0000000, length change= 1.0000000
+          two tilted: projected= 1.9549297, orientation bound= 3.3195248, length change= 4.0644951
+  detached + overlap: projected= 2.5144967, orientation bound= 4.1366198, length change= 4.4142136
+order 48: 144 competitors, max |A-D-Q|/A = 8.8e-16, max |L-cross|/(1+|L|) = 1.35e-14, min (excess-bound)/a = 4.39246605
+order 96: 144 competitors, max |A-D-Q|/A = 5.65e-16, max |L-cross|/(1+|L|) = 7.16e-15, min (excess-bound)/a = 4.39246605

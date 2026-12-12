@@ -1,0 +1,387 @@
+% !TEX program = xelatex
+\documentclass[UTF8,12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor,fancyhdr,enumitem}
+\usepackage{fontspec}
+\setmainfont[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]{texgyretermes}
+\setsansfont[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]{texgyreheros}
+\definecolor{ink}{HTML}{152E40}
+\definecolor{sea}{HTML}{006861}
+\definecolor{mist}{HTML}{EDF5F4}
+\definecolor{dim}{HTML}{476173}
+\usepackage[unicode,colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={二维 Griffith 张开型裂尖的全局极小性：投影证明草稿}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{dim}断裂力学\quad / \quad 二维静态 Griffith 泛函}
+\fancyhead[R]{\sffamily\small\color{dim}证明草稿\quad 2026-12-12}
+\fancyfoot[L]{\footnotesize\color{dim}工作笔记\quad 论证待独立复核}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries\color{ink}\raggedright,number=\arabic{section},beforeskip=1.4ex,afterskip=.8ex},subsection={format=\large\bfseries\color{sea}\raggedright,beforeskip=1.2ex,afterskip=.6ex}}
+\setlength\parskip{.27em}
+\setlength\parindent{2em}
+\renewcommand{\baselinestretch}{1.23}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathbb A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\E}{E_*}
+\newcommand{\qp}{\mathcal Q}
+\newcommand{\om}{\omega}
+\newcommand{\tip}{u_*}
+\newcommand{\Sig}{\sigma_*}
+\newcommand{\pair}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\key}[1]{\par\smallskip\noindent\begingroup\setlength\fboxsep{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\para}[1]{\par\noindent{\bfseries\color{sea}#1}\quad}
+\newcommand{\nextpage}{\clearpage}
+\begin{document}
+\color{ink}
+\noindent{\LARGE\bfseries 二维 Griffith 张开型裂尖的全局极小性}\par
+\noindent{\large\color{sea}用直线积分把矢量竞争问题化为一维半阶能量比较}\par
+\medskip
+\noindent
+考虑各向同性线弹性体，令 $\mu>0$，$\lambda+\mu>0$。沿用文献 [1] 的约定，
+\begin{equation}
+ \G(u,K;B)=\int_{B\setminus K}\A e(u):e(u)\dd x+\HH(K\cap B),
+ \qquad \A D=2\mu D+\lambda(\tr D)I .
+ \label{en}
+\end{equation}
+其中 $e(u)=(Du+Du^{\mathsf T})/2$。取 $K_0=(-\infty,0]\times\{0\}$，定义
+\[
+ \E=\frac{4\mu(\lambda+\mu)}{\lambda+2\mu},\qquad
+ \kappa=\frac{\lambda+3\mu}{\lambda+\mu},\qquad
+ J=\frac{4}{\sqrt{\pi\E}}.
+\]
+对 $x=r(\cos\theta,\sin\theta)$，$-\pi<\theta<\pi$，取
+\begin{equation}
+ \tip(x)=\frac{\sqrt{\E}}{4\mu\sqrt\pi}\sqrt r\,(\kappa-\cos\theta)
+ \begin{pmatrix}\cos(\theta/2)\\ \sin(\theta/2)\end{pmatrix},
+ \qquad [\tip](-s,0)=J\sqrt{s}\,e_2 \quad(s>0).
+ \label{u}
+\end{equation}
+这里 $e_2=(0,1)^{\mathsf T}$，跳跃取上迹减下迹。半角恒等式将 \eqref{u} 展开即得 [1] 式 (1.8) 的正号分支。整体变号和加无穷小刚体位移保持比较不等式。
+
+\key{\textbf{待复核的结论}\quad 设 $L\subset\R^2$ 闭、局部长度有限，$v\in H^1_{\rm loc}(\R^2\setminus L;\R^2)$，弹性能局部有限。若 $(v,L)$ 与 $(\tip,K_0)$ 在有界开集 $B$ 的某个紧子集之外一致，则
+\[
+             \G(\tip,K_0;B)\leq \G(v,L;B).
+\]
+不要求 $L$ 连通、分段光滑或包含 $K_0$。若 $L$ 按长度测度的支集约化，紧支撑改动取等号时只能有 $L=K_0$ 和 $v=\tip$ 几乎处处。}
+
+\para{竞争类}
+文献 [1] 定义 2--4 中的分隔条件对 $K_0$ 自动成立。若球内改动只要求在开球外一致，可把球放进一个更大的球，应用结论再消去公共部分。全程只比较有限的局部能量。
+
+\para{证明的关键}
+把应变差沿每条直线的纵向分量积分。若直线没有遇到新裂纹，这个积分由旧裂纹的位移跳跃完全确定。傅里叶变换控制所有方向上一维函数的半阶能量。张开型应力又恰好可以写成相同方向上的叠加，因而每个方向都可以用同一条标量不等式。最后计算正交投影的加权长度，得到精确常数 $1$。
+
+\para{阅读路线}
+第 2--5 页给出借助 Bonnet--David 定理的证明。附录直接证明所需的一维不等式，可以替代第 2 页的标量定理。这里只研究静态泛函，不加入不可逆或裂面接触约束。
+
+\nextpage
+\section{一维比较允许删去旧裂纹和新增分离区间}
+记 $g(t)=\sqrt{(-t)_+}$。采用 $\widehat f(\rho)=\int e^{-it\rho}f(t)\dd t$，令
+\begin{equation}
+ \qp(f)=\frac1{2\pi}\int_\R |\rho|\,|\widehat f(\rho)|^2\dd\rho
+ =\frac1{2\pi}\iint_{\R^2}\frac{|f(t)-f(s)|^2}{(t-s)^2}\dd t\dd s .
+ \label{q}
+\end{equation}
+第二个等号由 Plancherel 公式和 $\int_\R (1-\cos y)y^{-2}\dd y=\pi$ 得到。下文不单独计算 $\qp(g)$。
+
+\key{\textbf{一维引理}\quad 设 $P\subset\R$ 闭，且在某个有界区间外与 $(-\infty,0]$ 一致。取充分大的 $M$，记 $\delta(P)=|P\cap[-M,M]|-M$，其中 $|\cdot|$ 表示 Lebesgue 长度。若 $h\in H^{1/2}(\R)$ 紧支撑，且 $g+h=0$ 几乎处处于 $\R\setminus P$，则
+\begin{equation}
+ \qp(h)-\int_0^\infty\frac{h(t)}{\sqrt t}\dd t
+           \ \geq\ -\frac{\pi}{4}\,\delta(P).
+ \label{one}
+\end{equation}
+$\delta(P)$ 可以为负。左边的积分由局部 $H^{1/2}\hookrightarrow L^4$ 和 $t^{-1/2}\in L^{4/3}(0,1)$ 控制。}
+
+\para{从标量裂尖定理推出引理}
+令 $b=\sqrt{2/\pi}$，在坐标 $(t,y)$ 上取 $U=b\,\operatorname{Im}\sqrt{t+iy}$，分支沿负实轴切开。它在实轴两侧的迹是 $\pm b g$。以 $P_y$ 表示半平面的 Poisson 核，取
+\[
+ W(t,y)=b\,\operatorname{sgn}(y)\,(P_{|y|}*h)(t), \qquad
+ \widehat P_y(\rho)=e^{-y|\rho|}\quad (y>0).
+\]
+取径向光滑截断 $\eta_N$，在 $B_N$ 为 $1$，在 $B_{2N}$ 外为 $0$，$|\nabla\eta_N|\leq C/N$。当 $N$ 包含 $h$ 的支集后，$U+\eta_NW$ 在实轴上的两迹为 $\pm b(g+h)$，故在 $P$ 以外可以拼合为 $H^1_{\rm loc}$ 函数。取裂纹 $P\times\{0\}$，得到 [2] 所允许的紧支撑竞争构型。
+
+每个半平面的 Dirichlet 积分均为
+\[
+ \frac{b^2}{2\pi}\int_\R|\widehat h(\rho)|^2
+        \int_0^\infty 2\rho^2 e^{-2y|\rho|}\dd y\dd\rho=b^2\qp(h).
+\]
+由于 $h$ 紧支撑且可积，Poisson 核给出远处 $W=O(|(t,y)|^{-1})$，故 $\nabla(\eta_NW)\to\nabla W$ 于两半平面的 $L^2$。利用 $U$ 的调和性，上、下半平面在 $t>0$ 的外法向导数依次为 $-b/(2\sqrt t)$ 和 $b/(2\sqrt t)$，在 $t<0$ 均为零。从而
+\[
+ 2\int_{y\ne0}\nabla U\cdot\nabla(\eta_N W)\dd t\dd y
+       =-2b^2\int_0^\infty h(t)t^{-1/2}\dd t .
+\]
+对光滑测试函数，挖掉半径 $\varepsilon$ 的小圆所产生的边界项为 $O(\sqrt\varepsilon)$。由两侧分别作 $H^1$ 逼近、迹定理和上述 $L^4$ 估计可推广到这里的测试函数。由 [2] 正文式 (1.15) 的极小性，能量增量非负，令 $N\to\infty$，再除以 $2b^2=4/\pi$，即得 \eqref{one}。
+
+\nextpage
+\section{沿平行直线积分，控制应变差的二次项}
+取 $R$ 足够大，使全部改动紧含于 $B_R=B_R(0)$。令 $E=L\cap\overline B_R$。在球周围 $L$ 与 $K_0$ 一致，故 $\HH(E)=\HH(L\cap B_R)$。置
+\[
+ D=e(v)-e(\tip),\qquad \Sig=\A e(\tip).
+\]
+把 $D$ 在两条裂纹上按零延拓。这两条集合的面积均为零，$D$ 是紧支撑的 $L^2$ 对称矩阵场。以下用开半圆 $I=(-\pi/2,\pi/2)$ 参数化无向直线的法向。令
+\[
+ p=(\cos\alpha,\sin\alpha),\qquad q=(-\sin\alpha,\cos\alpha),\qquad
+ c=\cos\alpha>0,\qquad \pi_p x=p\cdot x .
+\]
+对各 $\alpha\in I$，定义
+\begin{equation}
+ F_\alpha(t)=\int_\R q^{\mathsf T}D(tp+s q)q\dd s,\qquad
+ P_\alpha=\pi_p L=(-\infty,-Rc]\cup\pi_p E,\qquad a_\alpha=J\sqrt c .
+ \label{rad}
+\end{equation}
+由紧支撑及 Cauchy--Schwarz，$F_\alpha\in L^2(\R)$，支集含于 $[-R,R]$。
+
+\para{直线未碰到新裂纹时的精确约束}
+对几乎所有 $t\notin P_\alpha$，
+\begin{equation}
+                  F_\alpha(t)=a_\alpha g(t).
+ \label{lin}
+\end{equation}
+事实上，$q^{\mathsf T}e(v)q=\partial_s(v\cdot q)$。直线上的 $v$ 在每个有界段上绝对连续，且充分远的两端与 $\tip$ 一致。严格地说，可用可数个紧含在 $\R^2\setminus L$ 的小矩形作 Sobolev 切片，再在任一紧线段上用有限覆盖拼接。对 $t>0$，旧场也连续，积分差为零。对 $t<0$，直线从下往上经过 $(t/c,0)$，积分差恰为
+\[
+ q\cdot[\tip](t/c,0)=cJ\sqrt{-t/c}=a_\alpha g(t).
+\]
+对碰到 $L$ 的直线，不需要定义任何跳跃和，也不要求 $v$ 在整个裂纹附近有统一的 $L^2$ 界。
+
+\para{傅里叶切片}
+记 $W(D)=2\mu|D|^2+\lambda|\tr D|^2$，对复矩阵采用模平方。在基 $(p,q)$ 中直接配方，
+\begin{equation}
+ W(D)=\E |D_{qq}|^2+4\mu |D_{pq}|^2+
+ (\lambda+2\mu)\left|D_{pp}+\frac{\lambda}{\lambda+2\mu}D_{qq}\right|^2 .
+ \label{square}
+\end{equation}
+由 Fubini，$\widehat F_\alpha(\rho)=q^{\mathsf T}\widehat D(\rho p)q$。用有符号半径 $\rho\in\R$，映射 $(\alpha,\rho)\mapsto \rho p$ 几乎处处覆盖频率平面一次，Jacobian 的绝对值为 $|\rho|$。因而
+\begin{equation}
+ \int_{\R^2}W(D)\dd x
+ =\frac1{(2\pi)^2}\int_I\int_\R W(\widehat D(\rho p))|\rho|\dd\rho\dd\alpha
+ \ \geq\ \frac{\E}{2\pi}\int_I\qp(F_\alpha)\dd\alpha .
+ \label{pl}
+\end{equation}
+这同时给出几乎所有方向上的 $H^{1/2}$ 正则性。记 \eqref{pl} 的非负余项为 $\mathcal D(D)$。
+
+\nextpage
+\section{张开型应力的精确方向分解}
+还需把交叉项 $2\int\Sig:D$ 写成 \eqref{one} 的线性项。直接对整个平面上的 $e(\tip)$ 作直线积分可能发散，因此从 Airy 函数出发。令
+\[
+ C=\frac{\sqrt{\E}}{2\sqrt\pi}=\frac{\E J}{8},\qquad
+ \Phi(x)=\frac{4C}{3}r^{3/2}\cos^3\frac\theta2 .
+\]
+由 \eqref{u} 直接微分，或使用 [1] 第 18 页式 (4.3)，得到
+\[
+ \Sig=\cof D^2\Phi,\qquad
+ \cof\begin{pmatrix}a&b\\ b&d\end{pmatrix}
+       =\begin{pmatrix}d&-b\\-b&a\end{pmatrix}.
+\]
+具体地，记 $c_j=\cos(j\theta/2)$，$s_j=\sin(j\theta/2)$。两种计算均给出
+\[
+ \Sig(x)=\frac{C}{4\sqrt r}
+ \begin{pmatrix}
+ c_5+3c_1 & s_5-s_1\\ s_5-s_1 & -c_5+5c_1
+ \end{pmatrix}.
+\]
+$\Phi$ 及其一阶导数在裂纹上连续且为零，二阶导数按 $r^{-1/2}$ 增长，故该关系在全平面上几乎处处成立，不会出现沿裂纹的附加线测度。
+
+\para{方向积分恒等式}
+对任意 $x\in\R^2$，
+\begin{equation}
+ \int_I\sqrt{\cos\alpha}\,(p\cdot x)_+^{3/2}\dd\alpha
+     =\frac{\pi}{2}\, r^{3/2}\cos^3\frac\theta2 .
+ \label{ridge}
+\end{equation}
+为验证它，令 $z=\alpha-\theta/2$，$d=\cos(\theta/2)$。两个余弦均为正的区间为 $|z|<(\pi-|\theta|)/2$。在其内，
+\[
+ \cos\alpha\,\cos(\theta-\alpha)=d^2-\sin^2 z,\qquad
+ \cos(\theta-\alpha)=d\cos z+\sin(\theta/2)\sin z .
+\]
+去掉奇函数项并令 $s=\sin z$，左边化为 $r^{3/2}d\int_{-d}^d\sqrt{d^2-s^2}\dd s$，得到 \eqref{ridge}。
+
+记 $k(t)=t^{-1/2}$（$t>0$），并在 $t\leq0$ 取零。由于 $(t_+^{3/2})''=3k(t)/4$，且二维余子式映射线性、$\cof(p\otimes p)=q\otimes q$，对 \eqref{ridge} 作分布微分得
+\begin{equation}
+ \boxed{\displaystyle
+ \Sig(x)=\frac{2C}{\pi}\int_I \sqrt c\, k(p\cdot x)\,q\otimes q\dd\alpha
+        =\frac{\E}{4\pi}\int_I a_\alpha\,k(p\cdot x)\,q\otimes q\dd\alpha .}
+ \label{stress}
+\end{equation}
+由于 $k$ 局部可积，分布微分可以逐方向进行。对 \eqref{stress} 取迹，右侧角积分变成非负标量，等于局部 $L^2$ 函数 $\tr\Sig$。因此，将 $\Sig$ 与 $D$ 配对时，绝对积分由 $\int |D|\tr\Sig$ 控制。Fubini 定理给出
+\begin{equation}
+ 2\int_{\R^2}\Sig:D\dd x
+     =\frac{\E}{2\pi}\int_I a_\alpha\int_0^\infty
+             \frac{F_\alpha(t)}{\sqrt t}\dd t\dd\alpha .
+ \label{cross}
+\end{equation}
+这里 $a_\alpha$ 恰好就是直线穿过旧裂纹所得到的跳跃系数。
+
+\nextpage
+\section{把一维比较合并为二维总能量比较}
+对几乎所有 $\alpha\in I$，在 \eqref{one} 中取 $h=-F_\alpha/a_\alpha$ 和 $P=P_\alpha$。由 \eqref{lin}，$g+h$ 在 $P_\alpha$ 外为零。乘以 $a_\alpha^2$ 得
+\begin{equation}
+ \qp(F_\alpha)+a_\alpha\int_0^\infty\frac{F_\alpha(t)}{\sqrt t}\dd t
+ \ \geq\ -\frac{\pi}{4}J^2 c\,\delta(P_\alpha).
+ \label{dir}
+\end{equation}
+不需要在 $c\downarrow0$ 时一致控制 $h$。乘回系数后，\eqref{pl}、\eqref{cross} 保证左边可积。由 \eqref{rad}，
+\[
+ \delta(P_\alpha)=|\pi_p E\setminus(-\infty,-Rc]|-Rc
+                   \leq |\pi_p E|-Rc .
+\]
+这一步保留了删去旧裂纹时的负长度差。投影长度可测，例如紧集的投影连续依赖于方向（Hausdorff 距离），其长度上半连续。$\delta(P_\alpha)$ 的可测性同理，只须把 $[-R,-Rc]$ 并入投影再减去 $R$。记 $\Delta_{\rm el}$ 为竞争构型减去参考构型的弹性能差。用 $\E J^2/8=2/\pi$ 和 $\int_I c^2\dd\alpha=\pi/2$，得到
+\begin{align}
+ \Delta_{\rm el}
+ &=\int_{\R^2}\big(W(D)+2\Sig:D\big)\dd x \notag\\
+ &\geq \mathcal D(D)-\frac2\pi\int_I c\,\delta(P_\alpha)\dd\alpha
+ \ \geq\ \mathcal D(D)+R-\frac2\pi\int_I c\,|\pi_p E|\dd\alpha .
+ \label{bulk}
+\end{align}
+
+\para{长度估计}
+把 $E$ 分解成可数 $1$-可求长部分 $E_{\rm r}$ 和纯不可求长部分 $E_{\rm u}$。后者在几乎所有方向的投影长度为零（Besicovitch--Federer 投影定理 [3]）。前者记近似单位切向为 $\tau$。由面积公式，几乎所有方向上有
+\[
+ |\pi_p E|\leq\int_{E_{\rm r}} |p\cdot\tau|\dd\HH .
+\]
+对任意单位向量 $\tau$，定义
+\begin{equation}
+ m(\tau)=\frac2\pi\int_I c\,|p\cdot\tau|\dd\alpha,\qquad
+ 1-m(\tau)=\frac1\pi\int_I\big(c-|p\cdot\tau|\big)^2\dd\alpha\ \geq\ 0.
+ \label{weight}
+\end{equation}
+这里使用了 $\int_I(p\cdot\tau)^2\dd\alpha=\pi/2$。在 \eqref{bulk} 中加上裂纹长度差 $\HH(E)-R$，消去 $R$，即得
+\begin{equation}
+ \boxed{\displaystyle
+ \G(v,L;B)-\G(\tip,K_0;B)
+ \ \geq\ \mathcal D(D)+\HH(E_{\rm u})
+           +\int_{E_{\rm r}}\big(1-m(\tau)\big)\dd\HH\ \geq\ 0 .}
+ \label{goal}
+\end{equation}
+在上式中取 $R$ 足够大使 $B\Subset B_R$，则 $B_R\setminus B$ 上的公共部分相消。$E$ 中的未改动直线段不贡献右侧的方向余项。推导只用到投影并集的长度，允许投影重叠、分叉、脱离和旧裂纹的任意缩短。
+
+\nextpage
+\section{取等条件与力学含义}
+\para{紧支撑竞争中的唯一性}
+设 \eqref{goal} 左边等于零。首先 $\HH(E_{\rm u})=0$，而 \eqref{weight} 的等号迫使 $|p\cdot\tau|=\cos\alpha$ 对几乎所有 $\alpha$ 成立。由连续性，取 $\alpha=0$ 即知 $\tau=\pm e_1$。故 $E_{\rm r}$ 在几乎处处有水平切线。把面积公式用于向 $x_2$ 轴的投影，得
+\[
+ \big|\{x_2:(x_1,x_2)\in L\cup K_0\ \text{对某个 }x_1\}\big|=0.
+\]
+该投影还是闭集，因为它是紧集 $E$ 的投影与 $\{0\}$ 的并。
+
+其次 $\mathcal D(D)=0$。由 \eqref{square} 中被舍去的两个平方项，几乎处处有
+\[
+ (\widehat D)_{pq}=0,\qquad
+ (\lambda+2\mu)(\widehat D)_{pp}+\lambda(\widehat D)_{qq}=0 .
+\]
+即 $(\A\widehat D(\xi))\xi=0$，所以 $\Div(\A D)=0$ 在全平面上分布成立。上述闭投影集的补集对应一族开水平带。在每个带内，$w=v-\tip$ 满足
+\[
+ \mu\Delta w+(\lambda+\mu)\nabla\Div w=0.
+\]
+取散度再对原方程取 Laplace 算子，得 $\Delta^2w=0$。每个带连通且延伸到球外，$w$ 在其中有非空开集恒为零。由双调和函数的实解析性，$w$ 在整个带内为零。所有这些带覆盖几乎整个平面，因此 $v=\tip$ 几乎处处。
+
+若负半轴上某个非原点不属于 $L$，则在其小邻域中 $v$ 属于 $H^1$，与 \eqref{u} 的非零跳跃矛盾。由闭性，$K_0\subseteq L$。再由能量相等，$\HH(L\setminus K_0)=0$，若 $L$ 已约化则 $L=K_0$。这里的唯一性仅针对固定外部数据的紧支撑改变。
+
+\para{方向余项}
+设切向与水平轴的锐角为 $\beta\in[0,\pi/2]$。按 $p\cdot\tau$ 的符号分段积分可得
+\[
+ m(\tau)=\frac2\pi\left[\sin\beta+
+              \left(\frac\pi2-\beta\right)\cos\beta\right].
+\]
+若只从原裂尖增加长度 $\ell$ 的一条直线段，原裂纹保留，则任意容许位移所释放的弹性能至多为 $\ell\,m(\tau)$。水平向前时系数为 $1$，竖直时为 $2/\pi$。这个上界不要求 $\ell\to0$，也不声称给出了偏折能量释放率的精确值。
+
+\para{工程归一化}
+若体能前有 $1/2$，裂纹密度为 $G_c>0$，位移场乘以 $\sqrt{2G_c}$ 即可，能量整体乘以 $G_c$。由 \eqref{stress} 在正半轴上的取值，\eqref{u} 对应 $K_I^2=\E/2$，换算后为 $K_I^2=\E G_c$。
+
+\nextpage
+\section*{附录 A\quad 一维引理的直接证明}
+这一证明只需要一维重排与平方根函数的计算，不调用标量裂尖极小性。用 $Q(f,h)$ 表示 \eqref{q} 中双重积分的双线性形式，$\qp(h)=Q(h,h)$。若只在区间 $I_0$ 的平方上积分，写成 $Q_{I_0}(f,h)$ 和 $\qp_{I_0}(h)$。
+
+\subsection*{A.1\quad 半直线向前和向后平移的精确代价}
+写 $g_T(t)=g(t-T)$，$k_T(t)=k(t-T)$。对任意紧支撑 $f\in H^{1/2}(\R)$，
+\begin{equation}
+              2Q(g_T,f)=-\int_\R k_T f\dd t .
+ \label{dg}
+\end{equation}
+尽管 $g_T$ 的全局能量无穷，此双线性式绝对收敛。在有界区间上 $g_T\in H^{1/2}$，可由同侧的差商平方 $1/(\sqrt a+\sqrt b)^2$ 和异侧的 $a/(a+b)^2$ 直接验证，其中 $a,b$ 为到端点的距离。远处则用 $g_T(t)=O(\sqrt{|t|})$ 和 $f$ 紧支撑。
+
+只需证明 $T=0$ 的情形。对光滑紧支撑 $f$，双线性式对应分布 $|D_t|g$。在 $t\ne0$ 处，其值为
+\[
+ \frac1\pi\,\operatorname{pv}\!\int_\R\frac{g(t)-g(s)}{(t-s)^2}\dd s
+ =-\frac1{2\pi}\,\operatorname{pv}\!\int_0^\infty\frac{\dd z}{\sqrt z\,(t+z)}
+ =-\frac12 k(t).
+\]
+第一步作分部积分，随后取 $z=y^2$。$t<0$ 时主值为零。上述分布按积分换元为 $-1/2$ 次齐次，故差值不可能含有支撑在原点的项（点质量及各阶导数的次数为 $-1,-2,\ldots$）。用公共紧支集内的光滑逼近即得 \eqref{dg}。
+
+令 $d_T=g_T-g$。其半阶齐次能量有限，且可用截断逼近。确实，远处
+$|d_T(t)|\lesssim_T |t|^{-1/2}$，$|d_T'(t)|\lesssim_T |t|^{-3/2}$。
+取光滑截断 $\chi_N(t)=\chi(t/N)$，$\chi=1$ 于 $[-1,1]$，$\chi=0$ 于 $[-2,2]$ 外。余尾 $r_N=(1-\chi_N)d_T$ 满足
+\[
+ |r_N(t)|\lesssim_T (N+|t|)^{-1/2},\qquad
+ |r_N'(t)|\lesssim_T (N+|t|)^{-3/2}.
+\]
+在 $|s-t|\leq(N+|t|)/2$ 内用导数估计，先对 $s$ 积分得到 $O_T((N+|t|)^{-2})$。其余区域用 $|r_N(t)-r_N(s)|^2\leq 2|r_N(t)|^2+2|r_N(s)|^2$，并注意该处 $N+|s|\leq3|t-s|$。两项积分均为 $O_T(N^{-1})$。故 $\qp(r_N)\to0$。
+
+\nextpage
+将 \eqref{dg} 对 $T$ 和 $0$ 相减，先用 $f=\chi_Nd_T$，再令 $N\to\infty$。右边的乘积只在两个端点之间非零。因而
+\begin{align*}
+ \qp(d_T)&=\tfrac12\int_\R(k-k_T)d_T\dd t
+       =\tfrac12\int_0^{|T|}\frac{\sqrt{|T|-s}}{\sqrt s}\dd s
+       =\tfrac{\pi}{4}|T|,\\
+ \int_\R k d_T\dd t&=\tfrac{\pi}{2}\max\{T,0\}.
+\end{align*}
+记 $\mathcal F(h)=\qp(h)-\int k h$。再次由 \eqref{dg} 作极化，对任意紧支撑 $h\in H^{1/2}$ 有
+\begin{equation}
+ \mathcal F(h)=-\frac{\pi}{4}T+\qp(h-d_T)-\int_\R k_T(h-d_T)\dd t .
+ \label{translation}
+\end{equation}
+若 $g+h$ 在 $(T,\infty)$ 为零，则 $h-d_T=g+h-g_T$ 也在那里为零，最后一项消失。故只要有效支集在 $T$ 左侧，\eqref{one} 就有相应的半直线下界 $-\pi T/4$。这里没有把 $d_T$ 当成全局 $L^2$ 函数。
+
+\subsection*{A.2\quad 区间上的单调重排}
+设 $J_0$ 是有限区间，$w$ 非负有界，$w^\downarrow$ 为其在 $J_0$ 上从左到右的非增等测重排。证明
+\begin{equation}
+             \qp_{J_0}(w^\downarrow)\leq \qp_{J_0}(w).
+ \label{sort}
+\end{equation}
+先把核换成任意非负、有界、非增的 $K(|x-y|)$。对 $J_0$ 中两个互不相交的可测集 $A,B$，交互积分 $\int_A\int_B K(|x-y|)\dd y\dd x$ 在两集合分别占据区间左右两端且保持各自长度时最小。
+
+为此，记 $a=|A|$，$b=|B|$，$l=|J_0|-a-b$。以
+\[
+ F(x)=|(A\cup B)\cap(-\infty,x]|
+\]
+将 $A\cup B$ 按原顺序压到 $[0,a+b]$。这保长度测度，且几乎处处一一对应，可由累积分布的广义逆看到。记压缩后的两集为 $A',B'$。因 $|x-y|\leq |F(x)-F(y)|+l$，原交互积分至少等于用新核 $K_l(z)=K(z+l)$ 计算的 $A',B'$ 交互积分。
+
+在 $[0,a+b]$ 上的总积分固定，恰为两个自相互作用之和再加两倍交互积分。任一集合的自相互作用至多等于同长度区间的值，因为再对该集合单独作保序压缩时，点对距离只减不增。取 $A'=[0,a]$，$B'=[a,a+b]$（忽略端点）同时达到两个上界。将长 $l$ 的空隙全部插在两者之间，恰恢复原核下两端排列的交互积分，故结论成立。
+
+\nextpage
+最后，若 $u,v\geq0$，则
+\[
+ |u-v|^2=2\int_{0<s<t<\infty}
+ \left(\mathbf1_{\{u>t\}}\mathbf1_{\{v<s\}}
+       +\mathbf1_{\{v>t\}}\mathbf1_{\{u<s\}}\right)\dd s\dd t .
+\]
+对每一层取 $A=\{w>t\}$，$B=\{w<s\}$，非增重排同时将所有这样的高、低层集分别置于两端。由 Tonelli 定理得到有界核的重排不等式，再用 $\min\{n,z^{-2}\}$ 单调逼近即得 \eqref{sort}。
+
+\subsection*{A.3\quad 还原无穷半轴上的有限能量差}
+先假设 $h$ 有界且支集在 $[-R_0,R_0]$，取 $R_0$ 充分大，使 $P$ 在该区间外与旧半轴一致。令 $w=|g+h|$。取 $A>R_0$ 使 $\sqrt A>\sqrt{R_0}+\|h\|_\infty$。对任意 $N>A$，在 $[-N,N]$ 内将 $w$ 非增重排。由于 $w=g$ 在左端 $[-N,-A]$ 上已有最大的一组值，在右端 $[A,N]$ 为零，重排只需在 $[-A,A]$ 上进行，结果与 $N$ 无关。将重排结果在外面按 $g$ 延拓，记为 $g+h^\downarrow$。
+
+一方面，$h^\downarrow$ 支撑在 $[-A,A]$，由 \eqref{sort} 在更大区间上的有限能量可知 $h^\downarrow\in H^{1/2}(\R)$。由于 $w$ 的非零集长度在 $[-N,N]$ 上至多为 $N+\delta(P)$，故 $g+h^\downarrow$ 在 $(\delta(P),\infty)$ 上为零。另一方面，取绝对值不会增大差商的平方，于是
+\[
+ \qp_{[-N,N]}(g+h^\downarrow)-\qp_{[-N,N]}(g)
+ \leq \qp_{[-N,N]}(g+h)-\qp_{[-N,N]}(g).
+\]
+分别展开两侧后令 $N\to\infty$，由 \eqref{dg} 中双线性积分的绝对收敛性和 \eqref{translation} 得
+\[
+ \mathcal F(h)\geq\mathcal F(h^\downarrow)\geq-\tfrac{\pi}{4}\delta(P).
+\]
+一般情形令 $h_m=\max(-m,\min(h,m))$。当 $m>\sqrt{R_0}$ 时，$P$ 以外的条件 $h=-g$ 不受截断影响。差商用支配收敛，线性项用局部 $L^4$ 收敛，得到 \eqref{one}。\hfill$\square$
+
+\subsection*{核对用的文献}
+\begingroup\small
+\noindent [1] C. Labourie, A. Lemenant, M. Nahon, \href{https://arxiv.org/abs/2611.09562v1}{\emph{Regularity of planar Griffith minimizers with connected cracks through a monotonicity formula}}, arXiv:2611.09562v1 (2026), pp.\ 2--3, 17--18。仅用模型和显式裂尖场，不以定理 5 反推极小性。\par
+\noindent [2] A. Bonnet, G. David, \href{https://www.numdam.org/item/AST_2001__274__R1_0.pdf\#page=10}{\emph{Cracktip is a global Mumford-Shah minimizer}}, Astérisque 274 (2001), p.\ 3, (1.13)--(1.15)。第 2 页的证明引用此定理，附录 A 不需要此定理。\par
+\noindent [3] U. Lang, \href{https://people.math.ethz.ch/~lang/rect_notes.pdf\#page=32}{\emph{Notes on Rectifiability}}, 2023, Theorems 8.3, 10.8。亦见 H. Federer, \emph{Geometric Measure Theory}, Springer (1969), 3.3.13。
+\endgroup
+\end{document}

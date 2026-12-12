@@ -1,0 +1,49 @@
+Read Griffith (0 declarations)
+Read Griffith.Rigidity (8 declarations)
+Read Griffith.FirstVariation (6 declarations)
+Read Griffith.LocalMinimum (19 declarations)
+Read Griffith.DistributionProof (5 declarations)
+Read Griffith.TipAdmissible (11 declarations)
+Read Griffith.Pairing (8 declarations)
+Read Griffith.WeakAiry (42 declarations)
+Read Griffith.TipCalculus (51 declarations)
+Read Griffith.Ridge (5 declarations)
+Read Griffith.Planar (124 declarations)
+Read Griffith.ScalarLimit (12 declarations)
+Read Griffith.Modes (67 declarations)
+Read Griffith.Elastic (20 declarations)
+Read Griffith.Comparison (48 declarations)
+Read Griffith.Scalar (31 declarations)
+Read Griffith.Angular (19 declarations)
+Repeated name checked for identical content: Griffith.Planar.W.eq_1
+Repeated name checked for identical content: Griffith.Planar.mix.eq_1
+Read Griffith.BallComparison (17 declarations)
+Repeated name checked for identical content: Griffith.Planar.strain.eq_1
+Read Griffith.StrainBridge (27 declarations)
+Read Griffith.StripCover (5 declarations)
+Read Griffith.SlitRecovery (5 declarations)
+Repeated name checked for identical content: Griffith.Planar.qq.eq_1
+Repeated name checked for identical content: Griffith.Planar.tipU.eq_1
+Read Griffith.SlicingBridge (81 declarations)
+Read Griffith.ResidualLength (9 declarations)
+Read Griffith.OpenComparison (9 declarations)
+Read Griffith.LineLocality (6 declarations)
+Repeated name checked for identical content: Griffith.Planar.qq.eq_1
+Repeated name checked for identical content: Griffith.Planar.W.eq_1
+Repeated name checked for identical content: Griffith.Planar.coords.eq_1
+Read Griffith.FourierBridge (183 declarations)
+Read Griffith.Equality (3 declarations)
+Read Griffith.VerticalProjection (6 declarations)
+Read Griffith.GeometryBridge (41 declarations)
+Read Griffith.Classical (5 declarations)
+Read Griffith.ScalarField (39 declarations)
+Repeated name checked for identical content: Griffith.Planar.length.eq_1
+Read Griffith.ScalarBridge (129 declarations)
+Read Griffith.PowerProof (12 declarations)
+Read Griffith.PullbackProof (20 declarations)
+Read Griffith.ReductionProof (5 declarations)
+Read Griffith.PolarProof (21 declarations)
+Read Griffith.AverageProof (7 declarations)
+Repeated name checked for identical content: Griffith.pairing.eq_1
+Read Griffith.MixedBridge (6 declarations)
+Kernel replay passed for 1102 distinct declarations from 38 modules.

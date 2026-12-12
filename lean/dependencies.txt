@@ -1,0 +1,66 @@
+Griffith.Planar.conjecture_from_classical visits 674 project declarations including auxiliaries.
+  reached Griffith.ScalarBridge.scalar_of_half_plane
+  reached Griffith.ScalarBridge.sqrt_potential
+  reached Griffith.ScalarBridge.scalarTip_local_energy
+  reached Griffith.ScalarBridge.green_of_identity
+  reached Griffith.ScalarBridge.poisson_cutoffs
+  reached Griffith.ScalarBridge.cutoff_convergence
+  reached Griffith.ScalarBridge.trial_competitor
+  reached Griffith.ScalarBridge.finite_comparison
+  reached Griffith.scalar_of_cutoffs
+  reached Griffith.Planar.reference_admissible
+  reached Griffith.Planar.tip_admissible
+  reached Griffith.Planar.strain_difference
+  reached Griffith.Planar.polarRules
+  reached Griffith.airy_potential
+  reached Griffith.Planar.power_three
+  reached Griffith.Planar.pullback_rule
+  reached Griffith.Planar.weak_average
+  reached Griffith.Planar.weak_airy
+  reached Griffith.Planar.airy_mix
+  reached Griffith.Planar.stress_kernel
+  reached Griffith.Planar.mixed_bridge
+  reached Griffith.Planar.fourierFacts
+  reached Griffith.Planar.gagliardo_fourier
+  reached Griffith.Planar.tensor_plancherel
+  reached Griffith.Planar.slice_transform
+  reached Griffith.Planar.slicing_of_sobolev
+  reached Griffith.Planar.tipU_longitudinal_jump
+  reached Griffith.Planar.single_crossing_formula
+  reached Griffith.Planar.geometry_bridge
+  reached Griffith.Planar.split_finite_crack
+  reached Griffith.Planar.projection_estimate
+  reached Griffith.Planar.surface_change
+  reached Griffith.mode_identity
+  reached Griffith.comparison_from_modes
+  reached Griffith.quantitative_comparison
+  reached Griffith.Planar.compare_pair
+  reached Griffith.Planar.conjecture_of_inputs
+Griffith.Planar.ball_from_classical visits 691 project declarations including auxiliaries.
+  reached Griffith.Planar.conjecture_from_classical
+  reached Griffith.Planar.conjecture_iff_ball
+Griffith.Planar.equality_from_classical visits 675 project declarations including auxiliaries.
+  reached Griffith.Planar.geometry_with_vertical
+  reached Griffith.Planar.vertical_closed
+  reached Griffith.Planar.reduction_for_geometry
+  reached Griffith.Planar.necessary_of_equality
+Griffith.Planar.open_from_classical visits 705 project declarations including auxiliaries.
+  reached Griffith.Planar.conjecture_from_classical
+  reached Griffith.Planar.conjecture_iff_open
+  reached Griffith.Planar.open_delta_outside
+  reached Griffith.Planar.qq_outside
+  reached Griffith.Planar.ae_deriv_equal_on_coincidence
+  reached Griffith.Planar.cancel_exterior
+Griffith.Planar.comparison_and_rigidity visits 762 project declarations including auxiliaries.
+  reached Griffith.Planar.open_from_classical
+  reached Griffith.Planar.rigidity_from_classical
+  reached Griffith.Planar.equality_from_classical
+  reached Griffith.Planar.local_minimum
+  reached Griffith.Planar.first_variation
+  reached Griffith.Planar.analytic_local_minimum
+  reached Griffith.Planar.analytic_agreement
+  reached Griffith.Planar.strip_cover
+  reached Griffith.Planar.displacement_rigidity
+  reached Griffith.Planar.slit_recovery
+  reached Griffith.Planar.residual_length_zero
+  reached Griffith.Planar.energy_eq_of_same_pair
