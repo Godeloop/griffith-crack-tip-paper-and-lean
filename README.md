@@ -1,4 +1,4 @@
-# The planar Griffith mode-I crack tip
+# The Planar Griffith Mode-I Crack Tip — Paper and Lean Formalization
 
 This repository contains a [research manuscript](paper/griffith-mode-I.pdf) and a [Lean 4 formalization](lean/README.md) of global energy comparison and rigidity for the critical opening field on a slit plane in isotropic linear elasticity. The competitor can change both the displacement and the crack, including removing portions of the original slit.
 
